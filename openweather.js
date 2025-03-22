@@ -36,7 +36,7 @@ const navigationPosition = 'navigation.position';
 const navigationElevation = 'navigation.gnss.antennaAltitude';
 const oneMinute = 60 * 1000;
 const oneHour = 60 * 60 * 1000;
-const refreshRate = oneHour;
+const refreshRate = oneHour / 12;
 
 const subscriptions = [
   {
@@ -1173,15 +1173,24 @@ function calculatedValues(response) {
     val: { value: avgWindSpeed2448, units: 'm/s' },
   });
 
-  // Calculate the rain in next 24 hours
+  // Calculate the rain coming
 
-  const totalPrecipitation24 = hourly24
+  const totalPrecipitation12 = hourly12
     .map((hour) => hour.rain?.['1h'] || 0)
     .reduce((sum, value) => sum + value, 0);
 
   calcOutput.push({
-    path: 'environment.forecast.calculated.totalPrecipitation24',
-    val: { value: totalPrecipitation24, units: 'mm' },
+    path: 'environment.forecast.calculated.totalPrecipitation12',
+    val: { value: totalPrecipitation12, units: 'mm' },
+  });
+
+  const totalPrecipitation1224 = hourly1224
+    .map((hour) => hour.rain?.['1h'] || 0)
+    .reduce((sum, value) => sum + value, 0);
+
+  calcOutput.push({
+    path: 'environment.forecast.calculated.totalPrecipitation1224',
+    val: { value: totalPrecipitation1224, units: 'mm' },
   });
 
   // rain 24 - 48 hours
