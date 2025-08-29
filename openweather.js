@@ -1118,6 +1118,61 @@ function calculatedValues(response) {
     val: { value: uv48, units: '' },
   });
 
+  // // uvi for today tomorrow and the next day
+  // const offsetInSeconds = 0;
+  // const offsetInMilliseconds = offsetInSeconds * 1000; // Convert seconds to milliseconds
+
+  // // Get the current time in UTC
+  // const currentTimeUTC = new Date(Date.now());
+
+  // // Create arrays to hold UVI values for today, tomorrow, and the next day
+  // const uviToday = [];
+  // const uviTomorrow = [];
+  // const uviNextDay = [];
+
+  // // Process hourly data for the first 48 hours (typically from the API response)
+  // const allHourly = response.data.hourly.slice(0, 48); // Assuming you want to look only at the first 48 hours
+
+  // allHourly.forEach((hour) => {
+  //   const hourTime = new Date(hour.timestamp * 1000 + offsetInMilliseconds); // Adjust by the offset
+
+  //   // Get date parts for today, tomorrow, and the next day
+  //   const hourDate = hourTime.toISOString().slice(0, 10); // Format: YYYY-MM-DD
+
+  //   const today = currentTimeUTC.toISOString().slice(0, 10);
+  //   const tomorrow = new Date(currentTimeUTC);
+  //   tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+  //   const nextDay = new Date(currentTimeUTC);
+  //   nextDay.setUTCDate(nextDay.getUTCDate() + 2);
+
+  //   if (hourDate === today) {
+  //     uviToday.push(hour.uvi);
+  //   } else if (hourDate === tomorrow.toISOString().slice(0, 10)) {
+  //     uviTomorrow.push(hour.uvi);
+  //   } else if (hourDate === nextDay.toISOString().slice(0, 10)) {
+  //     uviNextDay.push(hour.uvi);
+  //   }
+  // });
+
+  // // Calculate the sums of UVI for today, tomorrow, and the next day
+  // let uvToday = uviToday.reduce((sum, value) => sum + value, 0);
+  // let uvTomorrow = uviTomorrow.reduce((sum, value) => sum + value, 0);
+  // let uvNextDay = uviNextDay.reduce((sum, value) => sum + value, 0);
+
+  // // Store the results in calcOutput
+  // calcOutput.push({
+  //   path: 'environment.forecast.calculated.uvTodayIndex',
+  //   val: { value: uvToday, units: '' },
+  // });
+  // calcOutput.push({
+  //   path: 'environment.forecast.calculated.uvTomorrowIndex',
+  //   val: { value: uvTomorrow, units: '' },
+  // });
+  // calcOutput.push({
+  //   path: 'environment.forecast.calculated.uvNextDayIndex',
+  //   val: { value: uvNextDay, units: '' },
+  // });
+
   // Calculate highest wind next 48 hours
   const maxGustHour = hourly48.reduce(
     (maxHour, hour) =>
